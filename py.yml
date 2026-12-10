@@ -1,5 +1,5 @@
 
-name: Python Reader
+name: Python File Handler
 
 on:
   push:
@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  run-python:
+  python:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -20,4 +20,9 @@ jobs:
           python-version: '3.13'
 
       - name: Read Python file
+        run: |
+          python -c "with open('main.py', 'r') as f: print(f.read())"
+
+      - name: Execute Python file
         run: python main.py
+        
